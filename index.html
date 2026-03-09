@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaris - Your Fitness Pal!</title>
+    <!-- Google Fonts - free to use -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/png" href="Polaris_Logo-removebg-preview.png">
+</head>
+<body>
+    
+    <!-- ========== NAVIGATION BAR ========== -->
+    <!-- This stays at the top of every page so users can move between sections -->
+    <!-- Navigation (same on every page) -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dailyquests.html">Daily Quests</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Activity ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="progress.html">Progress</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                        <li><a href="clans.html">Clans</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Me ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="mood.html">My Mood</a></li>
+                        <li><a href="tips.html">Tips &amp; Resources</a></li>
+                        <li><a href="account.html">Account &amp; Safety</a></li>
+                        <li><a href="login.html">Login / Logout</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <!-- Day/Night Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+            <!-- Hamburger Menu For Mobile Devices -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <!-- The big welcome banner users see first -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Turn Screen Time Into
+                <span class="hero-highlight">Active Time!</span>
+            </h1>
+            <p class="hero-subtitle">
+                Complete fun fitness challenges, earn points & badges, and compete
+                with friends. No gym needed. All from your device.
+            </p>
+            <div class="hero-buttons">
+                <a href="challenges.html" class="btn btn-primary">Start a Challenge</a>
+                <a href="about.html" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="statChallenges">0</span>
+                    <span class="stat-label">Challenges</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="statBadges">0</span>
+                    <span class="stat-label">Badges to Earn</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="statMinutes">0</span>
+                    <span class="stat-label">Min Per Day</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="hero-avatar">🏃</div>
+                <div class="hero-xp-bar">
+                    <div class="xp-fill" id="heroXpFill"></div>
+                </div>
+                <p class="hero-xp-text">Level 5 - 350 / 500 XP</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== LOGIN / SIGNUP SECTION ========== -->
+    <!-- Matches the wireframe's form area with text inputs and button -->
+    <section class="signup-section" id="signup">
+        <div class="signup-container">
+            <div class="signup-form-area">
+                <h2>Join the Quest! 🎮</h2>
+                <p>Create your free account and start earning rewards today.</p>
+                <form id="signupForm" class="signup-form">
+                    <input type="text" id="username" placeholder="Choose a username" required>
+                    <input type="email" id="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account ✨</button>
+                </form>
+                <p class="signup-note">Free forever. No credit card needed. Ages 12-18.</p>
+            </div>
+            <div class="signup-info">
+                <h3>Why Polaris?</h3>
+                <div class="info-item">
+                    <span class="info-icon">⚡</span>
+                    <div>
+                        <strong>Quick Challenges</strong>
+                        <p>5-15 minute bodyweight exercises that fit between classes or homework.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🏅</span>
+                    <div>
+                        <strong>Earn Badges & Points</strong>
+                        <p>Every completed challenge earns XP. Level up and unlock achievements.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🔒</span>
+                    <div>
+                        <strong>Safe & Private</strong>
+                        <p>No personal data shared. Private profiles by default. Your safety first.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">📱</span>
+                    <div>
+                        <strong>Any Device</strong>
+                        <p>Works on phones, tablets, and laptops. No app download required.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURED CHALLENGES ========== -->
+    <!-- Cards showing sample challenges, with buttons (like wireframe) -->
+    <section class="features-section">
+        <h2 class="section-title">Today's Featured Challenges 🔥</h2>
+        <p class="section-subtitle">Pick a challenge and get moving! Each one takes less than 15 minutes.</p>
+        <div class="features-grid">
+            <div class="feature-card" data-difficulty="easy">
+                <div class="card-badge">Easy</div>
+                <div class="card-icon">🧘</div>
+                <h3>Morning Stretch</h3>
+                <p>5 gentle stretches to wake up your body and boost energy for the day.</p>
+                <div class="card-meta">
+                    <span>⏱️ 5 min</span>
+                    <span>⭐ 50 XP</span>
+                </div>
+                <a href="challenges.html" class="btn btn-card">Start Challenge</a>
+            </div>
+            <div class="feature-card" data-difficulty="medium">
+                <div class="card-badge">Medium</div>
+                <div class="card-icon">💪</div>
+                <h3>Power Push-Ups</h3>
+                <p>Build upper body strength with this progressive push-up challenge.</p>
+                <div class="card-meta">
+                    <span>⏱️ 10 min</span>
+                    <span>⭐ 100 XP</span>
+                </div>
+                <a href="challenges.html" class="btn btn-card">Start Challenge</a>
+            </div>
+            <div class="feature-card" data-difficulty="hard">
+                <div class="card-badge">Hard</div>
+                <div class="card-icon">🔥</div>
+                <h3>HIIT Blast</h3>
+                <p>High-intensity interval training — short bursts of max effort exercises!</p>
+                <div class="card-meta">
+                    <span>⏱️ 15 min</span>
+                    <span>⭐ 200 XP</span>
+                </div>
+                <a href="challenges.html" class="btn btn-card">Start Challenge</a>
+            </div>
+            <div class="feature-card" data-difficulty="easy">
+                <div class="card-badge">Easy</div>
+                <div class="card-icon">🚶</div>
+                <h3>Walk & Talk</h3>
+                <p>Take a 10-minute walk. Fresh air and movement — it counts!</p>
+                <div class="card-meta">
+                    <span>⏱️ 10 min</span>
+                    <span>⭐ 75 XP</span>
+                </div>
+                <a href="challenges.html" class="btn btn-card">Start Challenge</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="how-section">
+        <h2 class="section-title">How Polaris Works 🎯</h2>
+        <div class="how-grid">
+            <div class="how-step">
+                <div class="step-number">1</div>
+                <h3>Pick a Challenge</h3>
+                <p>Browse challenges sorted by difficulty. Choose what fits your energy level.</p>
+            </div>
+            <div class="how-step">
+                <div class="step-number">2</div>
+                <h3>Get Moving</h3>
+                <p>Follow the insturctions and complete the exercises. No equipment needed.</p>
+            </div>
+            <div class="how-step">
+                <div class="step-number">3</div>
+                <h3>Earn Rewards</h3>
+                <p>Collect XP, unlock badges, climb the leaderboard, and build your streak!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MOTIVATIONAL BANNER ========== -->
+    <section class="banner-section">
+        <div class="banner-content">
+            <h2>Sweat is your body's way of showing progress. <br>Stay positive, stay moving! 💪</h2>
+            <a href="challenges.html" class="btn btn-primary">Take Today's Challenge</a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bland">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+                <p>Find your Direction. Move your Body.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Pages</h4>
+                <a href="index.html">Home</a>
+                <a href="challenges.html">Challenges</a>
+                <a href="progress.html">Progress</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-links">
+                <h4>Safety</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="tips.html">Safe Exercise Tips</a>
+                <a href="help.html#report">Report a Problem</a>
+            </div>
+            <div class="footer-bottom">
+                <p>©️ 2026 Polaris - Design Project by Jason Bram.
+                <br>Disclaimer: Always consult a doctor before starting a new exercise routine.</p>
+        </div>
+    </footer>
+
+    <!-- LINK TO JAVASCRIPT FILE -->
+    <script src="script.js"></script>
+</body>
+</html>

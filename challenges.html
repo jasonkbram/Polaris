@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges - Polaris</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/png" href="Polaris_Logo-removebg-preview.png">
+</head>
+<body>
+    
+    <!-- Navigation (same on every page) -->
+     <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dailyquests.html">Daily Quests</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Activity ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="challenges.html" class="active">Challenges</a></li>
+                        <li><a href="progress.html">Progress</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                        <li><a href="clans.html">Clans</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Me ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="mood.html">My Mood</a></li>
+                        <li><a href="tips.html">Tips &amp; Resources</a></li>
+                        <li><a href="account.html">Account &amp; Safety</a></li>
+                        <li><a href="login.html">Login / Logout</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Fitness Challenge 💥</h1>
+        <p>Pick a challenge, get moving, and earn XP! Filter by difficulty to find the right one for you.</p>
+    </div>
+
+    <div class="page-content">
+        <!-- Workout Timer -->
+        <div class="timer-display">
+            <h3 style="margin-bottom: 0.5rem;">Workout Timer ⏱️</h3>
+            <div class="timer-time" id="timerDisplay">05:00</div>
+            <div class="timer-controls">
+                <button class="timer-btn" onclick="setTimer(5)">5 mins</button>
+                <button class="timer-btn" onclick="setTimer(10)">10 mins</button>
+                <button class="timer-btn" onclick="setTimer(15)">15 mins</button>
+                <button class="timer-btn" onclick="setTimer()" style="background: #00c853; color: white; border-color: #00c853;">▶ Start</button>
+                <button class="timer-btn" onclick="pauseTimer()">⏸ Pause</button>
+                <button class="timer-btn" ondblclick="resetTimer()">↺ Reset</button>
+            </div>
+        </div>
+
+        <!-- Search + Advanced Filters -->
+        <div class="challenge-search-row">
+            <input type="text" id="challengeSearch" class="challenge-search-input" placeholder="Search challenges by name or keyword...">
+            <select id="filterTime" class="challenge-select">
+                <option value="any">Any time</option>
+                <option value="5">Up to 5 min</option>
+                <option value="10">Up to 10 min</option>
+                <option value="15">Up to 15 min</option>
+            </select>
+            <select id="filterType" class="challenge-select">
+                <option value="any">Any type</option>
+                <option value="strength">Strength</option>
+                <option value="cardio">Cardio</option>
+                <option value="stretching">Stretching</option>
+                <option value="mindfulness">Mindfulness</option>
+            </select>
+            <select id="sortBy" class="challenge-select">
+                <option value="xp-high">Sort: XP high → low</option>
+                <option value="xp-low">Sort: XP low → high</option>
+                <option value="duration">Sort: Time (shortest)</option>
+                <option value="name">Sort: A → Z</option>
+            </select>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="challenge-filters">
+            <button class="filter-btn active" data-filter="all">All Challenges</button>
+            <button class="filter-btn" data-filter="easy">🟢 Easy</button>
+            <button class="filter-btn" data-filter="medium">🟠 Medium</button>
+            <button class="filter-btn" data-filter="hard">🔴 Hard</button>
+        </div>
+
+        <!-- Challenge Cards will be Inserted by JavaScript -->
+        <div id="challengeGrid"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bland">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+                <p>Find your Direction. Move your Body.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Pages</h4>
+                <a href="index.html">Home</a>
+                <a href="challenges.html">Challenges</a>
+                <a href="progress.html">Progress</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-links">
+                <h4>Safety</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="tips.html">Safe Exercise Tips</a>
+                <a href="help.html#report">Report a Problem</a>
+            </div>
+            <div class="footer-bottom">
+                <p>©️ 2026 Polaris - Design Project by Jason Bram.
+                <br>Disclaimer: Always consult a doctor before starting a new exercise routine.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

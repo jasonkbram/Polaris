@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Progress - Polaris</title>
+     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/png" href="Polaris_Logo-removebg-preview.png">
+</head>
+<body>
+    
+     <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dailyquests.html">Daily Quests</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Activity ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="progress.html" class="active">Progress</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                        <li><a href="clans.html">Clans</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Me ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="mood.html">My Mood</a></li>
+                        <li><a href="tips.html">Tips &amp; Resources</a></li>
+                        <li><a href="account.html">Account &amp; Safety</a></li>
+                        <li><a href="login.html">Login / Logout</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <!-- Day/Night Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+            <!-- Hamburger Menu For Mobile Devices -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>My Progress 📊</h1>
+        <p>Track your XP, level, badges, and daily streak. Every challenge counts!</p>
+    </div>
+
+    <div class="page-content" id="progressOverview">
+        <!-- Stats Overview Cards -->
+        <div class="progress-overview">
+            <div class="progress-card">
+                <span class="big-number" id="progressXP">0</span>
+                <span class="label">Total XP</span>
+            </div>
+            <div class="progress-card">
+                <span class="big-number" id="progressLevel">1</span>
+                <span class="label">Current Level</span>
+            </div>
+            <div class="progress-card">
+                <span class="big-number" id="progressCompleted">0</span>
+                <span class="label">Challenges Done</span>
+            </div>
+            <div class="progress-card">
+                <span class="big-number" id="progressStreak">0</span>
+                <span class="label">🔥 Day Streak</span>
+            </div>
+        </div>
+
+        <!-- XP Progress Bar -->
+        <div class="xp-section">
+            <h3>Level Progress</h3>
+            <div class="xp-bar-large">
+                <div class="xp-fill" id="progressXPFill"></div>
+            </div>
+            <p id="progressXPText" style="text-align: center; font-weight: 700; color: #6C63FF">0 / 200 XP to Level 2</p>
+        </div>
+
+        <!-- Weekly Goal -->
+        <section class="xp-section weekly-goal" id="weeklyGoalSection">
+            <h3>Weekly Goal</h3>
+            <p style="font-size:0.9rem; color:#4A4A6A;">Choose a target for this week and watch the bar fill as you move.</p>
+            <form id="weeklyGoalForm" class="signup-form" style="margin-top:1rem; max-width:420px;">
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <select id="goalType" class="challenge-select" style="flex:1; min-width:140px;">
+                        <option value="xp">XP</option>
+                        <option value="challenges">Challenges</option>
+                        <option value="minutes">Minutes</option>
+                    </select>
+                    <input type="number" id="goalTarget" min="1" placeholder="Target number" style="flex:1; min-width:140px; padding:0.7rem 0.9rem; border-radius:8px; border:2px solid var(--border);">
+                    <button type="submit" class="btn btn-primary" style="flex-basis:100%; max-width:180px;">Set Goal</button>
+                </div>
+            </form>
+            <div class="xp-bar-large" style="margin-top:1.25rem;">
+                <div class="xp-fill" id="weeklyGoalProgressFill"></div>
+            </div>
+            <p id="weeklyGoalProgressLabel" style="text-align:center; font-weight:700; color:#6C63FF;">No goal set yet — choose one above.</p>
+            <p id="weeklyGoalStatus" style="text-align:center; font-size:0.85rem; color:#4A4A6A; margin-top:0.25rem;">Goal type: —</p>
+        </section>
+
+        <!-- Weekly Summary Dashboard -->
+        <section class="weekly-summary">
+            <h3>Weekly Summary Dashboard</h3>
+            <p style="font-size:0.9rem; color:#4A4A6A;">See how your last 7 days look across XP, completed challenges, and mood.</p>
+            <div class="weekly-summary-grid">
+                <div class="weekly-summary-item">
+                    <span class="weekly-summary-label">XP this week</span>
+                    <span class="weekly-summary-value" id="weeklyXP">0</span>
+                    <span class="weekly-summary-note">From all challenges and daily quests</span>
+                </div>
+                <div class="weekly-summary-item">
+                    <span class="weekly-summary-label">Challenges this week</span>
+                    <span class="weekly-summary-value" id="weeklyChallenges">0</span>
+                    <span class="weekly-summary-note">Any activity that earned XP</span>
+                </div>
+                <div class="weekly-summary-item">
+                    <span class="weekly-summary-label">Best day</span>
+                    <span class="weekly-summary-value" id="weeklyBestDay">No activity yet</span>
+                    <span class="weekly-summary-note">Based on total XP in a single day</span>
+                </div>
+                <div class="weekly-summary-item">
+                    <span class="weekly-summary-label">Mood trend</span>
+                    <span class="weekly-summary-value" id="weeklyMoodTrend">No mood logs yet</span>
+                    <span class="weekly-summary-note">Based on your mood check-ins</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Badges -->
+        <div class="badges-section">
+            <h3>🥇 Badges</h3>
+            <p>Complete challenges and earn XP to unlock badges!</p>
+            <div class="badges-grid" id="badgesGrid">
+                <!-- Filled by Javascript -->
+            </div>
+        </div>
+
+        <!-- Streak Calendar -->
+        <div class="streak-section">
+            <h3>🔥 Activity Streak (Last 14 Days)</h3>
+            <p>Green days = you completed at least one challenge!</p>
+            <div class="streak-grid" id="streakCalendar">
+                <!-- Filled by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Reset Button (for testing) -->
+        <div style="text-align: center; margin-top: 3rem;">
+            <button onclick="resetAllData()" class="btn btn-secondary" style="font-size: 0.85rem;">
+                🗑️ Reset All Progress (for testing)
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bland">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+                <p>Find your Direction. Move your Body.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Pages</h4>
+                <a href="index.html">Home</a>
+                <a href="challenges.html">Challenges</a>
+                <a href="progress.html">Progress</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-links">
+                <h4>Safety</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="tips.html">Safe Exercise Tips</a>
+                <a href="help.html#report">Report a Problem</a>
+            </div>
+            <div class="footer-bottom">
+                <p>©️ 2026 Polaris - Design Project by Jason Bram.
+                <br>Disclaimer: Always consult a doctor before starting a new exercise routine.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

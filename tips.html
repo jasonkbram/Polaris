@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tips &amp; Resources - Polaris</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/png" href="Polaris_Logo-removebg-preview.png">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dailyquests.html">Daily Quests</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Activity ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="progress.html">Progress</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                        <li><a href="clans.html">Clans</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle active" href="#">Me ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="mood.html">My Mood</a></li>
+                        <li><a href="tips.html" class="active">Tips &amp; Resources</a></li>
+                        <li><a href="account.html">Account &amp; Safety</a></li>
+                        <li><a href="login.html">Login / Logout</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Tips &amp; Resources 💡</h1>
+        <p>Exercise smarter, stay safe, and keep your mind healthy.</p>
+    </div>
+
+    <div class="page-content" id="tipsContent">
+
+        <!-- Tip of the Day -->
+        <div class="tip-of-day">
+            <div class="tip-of-day-label">💡 Tip of the Day</div>
+            <div class="tip-of-day-text" id="tipOfDayText">Loading...</div>
+            <div class="tip-of-day-cat" id="tipOfDayCat"></div>
+        </div>
+
+        <!-- Accordion categories (rendered by JS) -->
+        <div id="tipsAccordion"></div>
+
+        <!-- External Resources -->
+        <div class="resources-section about-sources">
+            <h3>📚 Reliable Health Sources</h3>
+            <ul>
+                <li>
+                    <a href="https://www.cdc.gov/physical-activity-basics/health-benefits/children.html" target="_blank">
+                        Centers for Disease Control and Prevention (CDC) - Youth Physical Activity
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank">
+                        World Health Organization (WHO) - Physical Activity Guidelines
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-children-and-young-people/" target="_blank">
+                        NHS - Exercise Guidelines for Young People
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.mentalhealth.org.uk/explore-mental-health/publications/how-improve-your-mental-health-using-physical-activity" target="_blank">
+                        Mental Health Foundation - Exercise and Mental Health
+                    </a>
+                </li>
+                <li>
+                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10242844/" target="_blank">
+                        Children's Hospital Medical Research
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+                <p>Find your Direction. Move your Body.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Pages</h4>
+                <a href="index.html">Home</a>
+                <a href="daily-quests.html">Daily Quests</a>
+                <a href="challenges.html">Challenges</a>
+                <a href="progress.html">Progress</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-links">
+                <h4>Safety</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="tips.html">Safe Exercise Tips</a>
+                <a href="help.html#report">Report a Problem</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+          <p>©️ 2026 Polaris - Design Project by Jason Bram.
+                <br>Disclaimer: Always consult a doctor before starting a new exercise routine.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

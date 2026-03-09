@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badges &amp; Achievements - Polaris</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/png" href="Polaris_Logo-removebg-preview.png">
+</head>
+<body>
+
+    <!-- Navigation (same on every page) -->
+     <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dailyquests.html">Daily Quests</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Activity ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="progress.html">Progress</a></li>
+                        <li><a href="badges.html" class="active">Badges</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                        <li><a href="clans.html">Clans</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Me ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="mood.html">My Mood</a></li>
+                        <li><a href="tips.html">Tips &amp; Resources</a></li>
+                        <li><a href="account.html">Account &amp; Safety</a></li>
+                        <li><a href="login.html">Login / Logout</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div>
+        <div class="page-header">
+        <h1>Badges &amp; Achievements 🏅</h1>
+        <p>Earn badges by completing challenges and levelling up. How many can you unlock?</p>
+    </div>
+
+    <div class="page-content">
+
+        <!-- Summary + XP bar -->
+        <div class="badges-summary">
+            <div class="badges-summary-text" id="badgesSummaryCount">0 / 8 badges earned</div>
+            <div class="badges-xp-wrap">
+                <div style="font-size:0.85rem; font-weight:700;" id="badgesXPLabel">Level 1 — 0 / 200 XP</div>
+                <div class="badges-xp-bar">
+                    <div class="badges-xp-fill" id="badgesXPFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Badge grid injected by JS -->
+        <div class="badge-full-grid" id="badgesPageGrid"></div>
+
+        <p style="text-align:center; margin-top:2.5rem; font-size:0.9rem;">
+            Complete <a href="challenges.html" style="color:var(--primary); font-weight:700;">challenges</a>
+            and earn XP to unlock more badges!
+        </p>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bland">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+                <p>Find your Direction. Move your Body.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Pages</h4>
+                <a href="index.html">Home</a>
+                <a href="challenges.html">Challenges</a>
+                <a href="progress.html">Progress</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-links">
+                <h4>Safety</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="tips.html">Safe Exercise Tips</a>
+                <a href="help.html#report">Report a Problem</a>
+            </div>
+            <div class="footer-bottom">
+                <p>©️ 2026 Polaris - Design Project by Jason Bram.
+                <br>Disclaimer: Always consult a doctor before starting a new exercise routine.</p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

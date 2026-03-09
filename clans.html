@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clans & Teams - Polaris</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="Polaris_Logo-removebg-preview.png">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dailyquests.html">Daily Quests</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Activity ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="progress.html">Progress</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                        <li><a href="clans.html" class="active">Clans</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Me ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="mood.html">My Mood</a></li>
+                        <li><a href="tips.html">Tips &amp; Resources</a></li>
+                        <li><a href="account.html">Account &amp; Safety</a></li>
+                        <li><a href="login.html">Login / Logout</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <!-- Day/Night Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+            <!-- Hamburger Menu For Mobile Devices -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Clans &amp; Teams 🛡️</h1>
+        <p>Team up with friends, share XP, and climb a concept leaderboard together.</p>
+    </div>
+
+    <div class="page-content" id="clanPage">
+
+        <div class="progress-overview" style="margin-bottom:2.5rem;">
+            <!-- Create clan -->
+            <div class="progress-card">
+                <h3 style="margin-bottom:0.5rem;">Create a Clan</h3>
+                <p style="font-size:0.9rem;">Become a clan leader with a name, tag, and emblem.</p>
+                <form id="clanCreateForm" class="signup-form" style="margin-top:1rem; gap:0.75rem;">
+                    <input type="text" id="clanName" placeholder="Clan name (e.g. Star Squad)" required>
+                    <input type="text" id="clanTag" placeholder="Tag (3–4 letters, e.g. POL)" maxlength="4" required>
+                    <input type="text" id="clanEmblem" placeholder="Emblem emoji (optional, e.g. ✨)" maxlength="4">
+                    <button type="submit" class="btn btn-primary btn-full">Create Clan</button>
+                </form>
+            </div>
+
+            <!-- Join clan -->
+            <div class="progress-card">
+                <h3 style="margin-bottom:0.5rem;">Join with a Code</h3>
+                <p style="font-size:0.9rem;">
+                    Already have a clan code? Join as a member using your email and invite code.
+                </p>
+                <form id="clanJoinForm" class="signup-form" style="margin-top:1rem; gap:0.75rem;">
+                    <input type="email" id="joinEmail" placeholder="Your email" required>
+                    <input type="text" id="joinCode" placeholder="Invite code (e.g. POL-4821)" required>
+                    <button type="submit" class="btn btn-secondary btn-full">Join Clan</button>
+                </form>
+                <p style="font-size:0.8rem; margin-top:0.5rem;">
+                    Only share clan codes with people you trust. Polaris does not connect you to strangers.
+                </p>
+            </div>
+        </div>
+
+        <!-- Current clan info -->
+        <section class="xp-section">
+            <h3>Your Clan</h3>
+            <div id="clanInfo">
+                <p>You are not in a clan yet. Create one or join using a code above.</p>
+            </div>
+            <p style="font-size:0.85rem; color:#4A4A6A; margin-top:0.75rem;">
+                Clan XP is counted as your XP plus a few simulated teammates to show how the feature would work
+                in a real multi-user website.
+            </p>
+        </section>
+
+        <!-- Clan leaderboard -->
+        <section class="leaderboard-table" style="margin-top:2.5rem;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Clan</th>
+                        <th>Total Clan XP</th>
+                    </tr>
+                </thead>
+                <tbody id="clanLeaderboardBody">
+                    <!-- Filled by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bland">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+                <p>Find your Direction. Move your Body.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Pages</h4>
+                <a href="index.html">Home</a>
+                <a href="challenges.html">Challenges</a>
+                <a href="progress.html">Progress</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-links">
+                <h4>Safety</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="tips.html">Safe Exercise Tips</a>
+                <a href="help.html#report">Report a Problem</a>
+            </div>
+            <div class="footer-bottom">
+                <p>©️ 2026 Polaris - Design Project by Jason Bram.
+                <br>Disclaimer: Always consult a doctor before starting a new exercise routine.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

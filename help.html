@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help &amp; FAQ - Polaris</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="Polaris_Logo-removebg-preview.png">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dailyquests.html">Daily Quests</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Activity ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="challenges.html">Challenges</a></li>
+                        <li><a href="progress.html">Progress</a></li>
+                        <li><a href="badges.html">Badges</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                        <li><a href="clans.html">Clans</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" href="#">Me ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="mood.html">My Mood</a></li>
+                        <li><a href="tips.html">Tips &amp; Resources</a></li>
+                        <li><a href="account.html">Account &amp; Safety</a></li>
+                        <li><a href="login.html">Login / Logout</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <!-- Day/Night Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">🌙</button>
+            <!-- Hamburger Menu For Mobile Devices -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Help &amp; FAQ ❓</h1>
+        <p>Answers to common questions about XP, streaks, badges, safety and data.</p>
+    </div>
+
+    <div class="page-content">
+        <div class="about-content">
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>1. How does XP work?</h3>
+            <p>
+                Every time you complete a challenge or daily quest, you earn <strong>XP</strong> (experience points).
+                Harder or longer challenges give more XP. When your XP reaches certain amounts, your level increases.
+            </p>
+
+            <h3>2. What are levels?</h3>
+            <p>
+                Levels show your long-term progress. In this version of Polaris, every <strong>200 XP</strong> gives you
+                one level. For example, 0–199 XP = Level 1, 200–399 XP = Level 2, and so on.
+            </p>
+
+            <h3>3. How do streaks work?</h3>
+            <p>
+                A streak increases when you complete at least one challenge or daily quest on consecutive days.
+                If you skip a day, the streak resets back to 1. Special popups appear for streak milestones at
+                <strong>3, 7, and 14 days</strong>.
+            </p>
+
+            <h3>4. What are badges?</h3>
+            <p>
+                Badges are achievements you unlock by earning XP or completing a certain number of challenges.
+                When you unlock a badge, a small notification appears and the badge lights up on the Badges page.
+            </p>
+
+            <h3>5. Are the workouts safe?</h3>
+            <p>
+                Challenges are designed for teenagers and focus on bodyweight, low-equipment movement. Each challenge
+                includes:
+            </p>
+            <ul>
+                <li>A <strong>How to do it safely</strong> popup with form and safety tips.</li>
+                <li>An <strong>Easier version</strong> button in case of low fitness or injury.</li>
+                <li>Warm-up and cool-down reminders built into the challenge steps.</li>
+            </ul>
+            <p>
+                However, everyone is different. If you have an existing injury or health condition, always talk to a
+                doctor or trusted adult before starting new exercises.
+            </p>
+
+            <h3>6. What happens to my data?</h3>
+            <p>
+                Polaris saves your XP, streaks, mood logs and other settings using <strong>localStorage</strong> in your
+                browser. It does not send this data to an online server or third-party services. You can:
+            </p>
+            <ul>
+                <li>Export your progress as a JSON file from the Account &amp; Safety page.</li>
+                <li>Import that file later to restore your progress.</li>
+                <li>Reset all data at any time, which deletes everything locally.</li>
+            </ul>
+            <p>
+                For more detail, see the <a href="privacy.html">Privacy Policy</a>.
+            </p>
+        </div>
+
+        <!-- Report a problem -->
+        <div class="about-sources" id="report">
+            <h3>Report a Problem</h3>
+            <p style="font-size:0.95rem;">
+                If you find a bug, something feels unsafe, or you have an idea to improve Polaris, you can submit a
+                report below. For this school project, reports are <strong>saved locally</strong> in your browser so a
+                teacher or the designer can review them on this device.
+            </p>
+            <form id="reportForm" class="signup-form" style="margin-top:1rem;">
+                <select id="reportType" class="challenge-select" style="max-width:260px;">
+                    <option value="bug">Bug / something not working</option>
+                    <option value="safety">Safety or wellbeing concern</option>
+                    <option value="idea">New feature idea</option>
+                    <option value="other">Other</option>
+                </select>
+                <textarea id="reportMessage" class="mood-note-input" rows="4" placeholder="Describe what happened or what you’d like to improve..." required></textarea>
+                <input type="email" id="reportEmail" placeholder="Email (optional, for follow up)">
+                <button type="submit" class="btn btn-primary btn-full">Save Report Locally</button>
+            </form>
+            <p id="reportStatus" style="font-size:0.85rem; margin-top:0.75rem; color:#4A4A6A;">
+                No reports saved yet on this device.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bland">
+                <img id="siteLogo" src="Polaris-Logo.png" class="logo-img" alt="Polaris Logo">
+                <p>Find your Direction. Move your Body.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Pages</h4>
+                <a href="index.html">Home</a>
+                <a href="challenges.html">Challenges</a>
+                <a href="progress.html">Progress</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-links">
+                <h4>Safety</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="tips.html">Safe Exercise Tips</a>
+                <a href="help.html#report" class="active">Report a Problem</a>
+            </div>
+            <div class="footer-bottom">
+                <p>©️ 2026 Polaris - Design Project by Jason Bram.
+                <br>Disclaimer: Always consult a doctor before starting a new exercise routine.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
